@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>English Paradise - 21班</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #2a3b47, #4a7b8c);
+            color: #f0f8ff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 15px;
+            border: 2px solid rgba(255,255,255,0.1);
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            margin: 10px 0;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+            color: #ffd166;
+            letter-spacing: 2px;
+        }
+        
+        .class-info {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .info-item {
+            background: rgba(255,255,255,0.08);
+            padding: 8px 20px;
+            border-radius: 20px;
+            color: #b8e1ff;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        @media (max-width: 1000px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .display-section {
+            text-align: center;
+        }
+        
+        .name-display {
+            font-size: 4rem;
+            font-weight: bold;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 20px 0;
+            background: rgba(255,255,255,0.08);
+            border-radius: 15px;
+            border: 3px solid rgba(255,255,255,0.1);
+            transition: all 0.3s;
+            color: #f0f8ff;
+        }
+        
+        .student-id {
+            font-size: 1.8rem;
+            color: #ffd166;
+            margin-top: 15px;
+            font-weight: normal;
+        }
+        
+        .selected {
+            color: #ffd166;
+            text-shadow: 0 0 15px rgba(255,209,102,0.4);
+            transform: scale(1.05);
+            animation: pulse 0.5s ease-in-out;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                transform: scale(1); 
+                text-shadow: 0 0 8px rgba(255,209,102,0.3);
+            }
+            50% { 
+                transform: scale(1.05); 
+                text-shadow: 0 0 15px rgba(255,209,102,0.4);
+            }
+        }
+        
+        .controls {
+            margin: 20px 0;
+        }
+        
+        .speed-control {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            color: #b8e1ff;
+        }
+        
+        input[type="range"] {
+            width: 250px;
+            max-width: 100%;
+            height: 18px;
+            -webkit-appearance: none;
+            appearance: none;
+            background: linear-gradient(to right, #3a5f6f, #5a9fb8, #7acfea);
+            outline: none;
+            border-radius: 10px;
+            box-shadow: 0 0 8px rgba(122, 207, 234, 0.3);
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: #7acfea;
+            cursor: pointer;
+            box-shadow: 0 0 8px #7acfea, 0 0 15px #5a9fb8;
+            border: 2px solid #e0f7fa;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .start-btn {
+            background: #ff8a65;
+            color: white;
+            box-shadow: 0 4px 12px rgba(255,138,101,0.3);
+        }
+        
+        .start-btn:hover {
+            background: #ff9e80;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(255,158,128,0.4);
+        }
+        
+        .score-controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        
+        .add-btn {
+            background: #81c784;
+            color: white;
+        }
+        
+        .add-btn:hover {
+            background: #93d496;
+        }
+        
+        .subtract-btn {
+            background: #e57373;
+            color: white;
+        }
+        
+        .subtract-btn:hover {
+            background: #ef9a9a;
+        }
+        
+        .skip-btn {
+            background: #64b5f6;
+            color: white;
+        }
+        
+        .skip-btn:hover {
+            background: #90caf9;
+        }
+        
+        .stats-section {
+            background: rgba(255,255,255,0.08);
+            border-radius: 15px;
+            padding: 20px;
+            border: 2px solid rgba(255,255,255,0.1);
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        
+        .stats-section h2 {
+            color: #ffd166;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .rank-list {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+        
+        .rank-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .rank-number {
+            color: #ffd166;
+            font-weight: bold;
+            margin-right: 15px;
+            min-width: 30px;
+        }
+        
+        .student-info-row {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+        }
+        
+        .score-positive {
+            color: #81c784;
+            font-weight: bold;
+        }
+        
+        .score-negative {
+            color: #e57373;
+            font-weight: bold;
+        }
+        
+        .students-section {
+            margin-top: 30px;
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .search-box {
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: none;
+            width: 200px;
+            background: rgba(255,255,255,0.9);
+            color: #333;
+        }
+        
+        .students-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 15px;
+        }
+        
+        .student-card {
+            padding: 15px;
+            background: rgba(255,255,255,0.12);
+            border-radius: 10px;
+            transition: all 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .student-card.active {
+            background: rgba(255,138,101,0.5);
+            box-shadow: 0 0 12px rgba(255,138,101,0.4);
+            transform: scale(1.05);
+        }
+        
+        .student-name-row {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            align-items: center;
+        }
+        
+        .student-id-display {
+            font-weight: normal;
+            color: #a8d8ea;
+        }
+        
+        .student-score {
+            color: #ffd166;
+            font-weight: bold;
+            font-size: 1.4rem;
+            margin-right: 10px;
+        }
+        
+        .student-quick-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .quick-btn {
+            padding: 4px 8px;
+            font-size: 0.9rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .quick-add-btn {
+            background: #81c784;
+            color: white;
+        }
+        
+        .quick-add-btn:hover {
+            background: #93d496;
+        }
+        
+        .quick-subtract-btn {
+            background: #e57373;
+            color: white;
+        }
+        
+        .quick-subtract-btn:hover {
+            background: #ef9a9a;
+        }
+        
+        .export-btn {
+            background: #ba68c8;
+            color: white;
+        }
+        
+        .export-btn:hover {
+            background: #ce93d8;
+        }
+        
+        .reset-btn {
+            background: #ffb74d;
+            color: white;
+        }
+        
+        .reset-btn:hover {
+            background: #ffcc80;
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            color: rgba(240,248,255,0.6);
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .name-display {
+                font-size: 3rem;
+                height: 150px;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 1rem;
+            }
+            
+            .students-container {
+                grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            }
+            
+            .class-info {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+            
+            .student-name-row {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>English Paradise</h1>
+            <div class="subtitle">21班花名册 - 课堂表现评分</div>
+            <div class="class-info">
+                <div class="info-item">班级：21班</div>
+                <div class="info-item">总人数：<span id="totalCount">54</span>人</div>
+                <div class="info-item">今日已点：<span id="calledCount">0</span>次</div>
+                <div class="info-item">班级平均分：<span id="classAvgScore">0</span>分</div>
+            </div>
+        </header>
+        
+        <div class="main-content">
+            <div class="display-section">
+                <div class="name-display" id="nameDisplay">
+                    准备开始
+                    <div class="student-id" id="studentId"></div>
+                </div>
+                
+                <div class="controls">
+                    <div class="speed-control">
+                        <label for="speedSlider">滚动速度：</label>
+                        <input type="range" id="speedSlider" min="50" max="300" value="175">
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn start-btn" id="startBtn">开始点名</button>
+                        <button class="btn export-btn" id="exportBtn">导出数据</button>
+                        <button class="btn reset-btn" id="resetBtn">重置数据</button>
+                    </div>
+                    
+                    <div class="score-controls" id="scoreControls" style="display: none;">
+                        <button class="btn add-btn" id="addScoreBtn">+1 分</button>
+                        <button class="btn subtract-btn" id="subtractScoreBtn">-1 分</button>
+                        <button class="btn skip-btn" id="skipBtn">跳过</button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="stats-section">
+                <h2>分数排名</h2>
+                <div class="rank-list" id="rankList">
+                    <!-- 排名将动态添加 -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="students-section">
+            <div class="section-header">
+                <h2>21班学生名单 (共 <span id="totalStudents">54</span> 人)</h2>
+                <input type="text" class="search-box" id="searchBox" placeholder="搜索学生姓名...">
+            </div>
+            <div class="students-container" id="studentsContainer"></div>
+        </div>
+        
+        <footer>
+            English Paradise &copy; 2025 | 21班英语课堂点名系统
+        </footer>
+    </div>
+
+    <script>
+        // 从Excel导入的学生数据
+        // 左侧数据：序号1-27
+        const leftStudents = [
+            { number: 0, name: "Summer" },
+            { number: 1, name: "杨者愉" },
+            { number: 2, name: "王梓欣" },
+            { number: 3, name: "李亚婷" },
+            { number: 4, name: "张雨妍" },
+            { number: 5, name: "方梓依" },
+            { number: 6, name: "孙嘉烨" },
+            { number: 7, name: "叶朝阳" },
+            { number: 8, name: "田可盈" },
+            { number: 9, name: "张子瑞" },
+            { number: 10, name: "彭佳钰" },
+            { number: 11, name: "杨依琳" },
+            { number: 12, name: "姚雨泽" },
+            { number: 13, name: "陈立逸" },
+            { number: 14, name: "李睿哲" },
+            { number: 15, name: "唐思蓉" },
+            { number: 16, name: "何雨荨" },
+            { number: 17, name: "刘英博" },
+            { number: 18, name: "穆舒谷" },
+            { number: 19, name: "董瑾瑜" },
+            { number: 20, name: "杨紫涵" },
+            { number: 21, name: "张晓漫" },
+            { number: 22, name: "周雪柔" },
+            { number: 23, name: "朱洁瑜" },
+            { number: 24, name: "黄广昊" },
+            { number: 25, name: "陈丽莎" },
+            { number: 26, name: "常睿佳" },
+            { number: 27, name: "段卓涵" }
+        ];
+        
+        // 右侧数据：序号28-53
+        const rightStudents = [
+            { number: 28, name: "李安琪" },
+            { number: 29, name: "魏米琪" },
+            { number: 30, name: "郝哲铭" },
+            { number: 31, name: "张可欣" },
+            { number: 32, name: "朱梦依" },
+            { number: 33, name: "汤卓卓" },
+            { number: 34, name: "邹胡宇" },
+            { number: 35, name: "万焱熙" },
+            { number: 36, name: "甄一然" },
+            { number: 37, name: "夏子墨" },
+            { number: 38, name: "王佳诺" },
+            { number: 39, name: "谭惜雨" },
+            { number: 40, name: "胡雅静" },
+            { number: 41, name: "邓慧轩" },
+            { number: 42, name: "杨紫怡" },
+            { number: 43, name: "文佳杰" },
+            { number: 44, name: "张欣怡" },
+            { number: 45, name: "黄佳萱" },
+            { number: 46, name: "聂妙可" },
+            { number: 47, name: "刘欣" },
+            { number: 48, name: "杨修远" },
+            { number: 49, name: "魏琪" },
+            { number: 50, name: "朱凡怡" },
+            { number: 51, name: "卢雅涵" },
+            { number: 52, name: "潘易阳" },
+            { number: 53, name: "任博洋" }
+        ];
+        
+        // 合并学生数据并生成学号
+        // 学号规则：两位数字序号
+        const students = [...leftStudents, ...rightStudents].map(student => ({
+            id: `${student.number.toString().padStart(2, '0')} ${student.name}`, // 生成学号+姓名
+            number: student.number, // 序号
+            name: student.name,     // 姓名
+            score: 0,               // 初始分数
+            called: false,          // 是否被点过名
+            calledCount: 0          // 被点名次数
+        }));
+        
+        // DOM元素
+        const nameDisplay = document.getElementById('nameDisplay');
+        const studentIdDisplay = document.getElementById('studentId');
+        const startBtn = document.getElementById('startBtn');
+        const speedSlider = document.getElementById('speedSlider');
+        const studentsContainer = document.getElementById('studentsContainer');
+        const scoreControls = document.getElementById('scoreControls');
+        const addScoreBtn = document.getElementById('addScoreBtn');
+        const subtractScoreBtn = document.getElementById('subtractScoreBtn');
+        const skipBtn = document.getElementById('skipBtn');
+        const totalStudents = document.getElementById('totalStudents');
+        const totalCount = document.getElementById('totalCount');
+        const calledCount = document.getElementById('calledCount');
+        const classAvgScore = document.getElementById('classAvgScore');
+        const searchBox = document.getElementById('searchBox');
+        const rankList = document.getElementById('rankList');
+        const exportBtn = document.getElementById('exportBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        
+        // 状态变量
+        let isRunning = false;
+        let timer = null;
+        let currentStudent = null;
+        let todayCallCount = 0; // 今日点名次数
+        
+        // 初始化学生列表
+        function initStudents() {
+            studentsContainer.innerHTML = '';
+            totalStudents.textContent = students.length;
+            totalCount.textContent = students.length;
+            
+            students.forEach(student => {
+                const studentCard = document.createElement('div');
+                studentCard.className = 'student-card';
+                studentCard.dataset.id = student.id;
+                studentCard.dataset.name = student.name;
+                studentCard.dataset.number = student.number;
+                
+                // 格式化分数显示
+                let scoreDisplay = student.score;
+                if (student.score > 0) {
+                    scoreDisplay = `+${student.score}`;
+                } else if (student.score < 0) {
+                    scoreDisplay = `${student.score}`;
+                }
+                
+                studentCard.innerHTML = `
+                    <div class="student-name-row">
+                        <span class="student-id-display">${student.number.toString().padStart(2, '0')} ${student.name}</span>
+                        <div style="display: flex; align-items: center;">
+                            <span class="student-score">${scoreDisplay}</span>
+                            <div class="student-quick-buttons">
+                                <button class="quick-btn quick-add-btn" data-action="add" data-id="${student.id}">+</button>
+                                <button class="quick-btn quick-subtract-btn" data-action="subtract" data-id="${student.id}">-</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                
+                studentsContainer.appendChild(studentCard);
+            });
+            
+            // 为快速加减分按钮添加事件监听
+            document.querySelectorAll('.quick-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const studentId = this.getAttribute('data-id');
+                    const action = this.getAttribute('data-action');
+                    const student = students.find(s => s.id === studentId);
+                    
+                    if (student) {
+                        if (action === 'add') {
+                            updateStudentScore(student, 1);
+                        } else if (action === 'subtract') {
+                            updateStudentScore(student, -1);
+                        }
+                    }
+                });
+            });
+            
+            updateCalledCount();
+            updateClassAvgScore();
+            updateRanking();
+        }
+        
+        // 获取随机学生
+        function getRandomStudent() {
+            // 可以选择是否只从未被点名的学生中抽取
+            const uncalledStudents = students.filter(student => !student.called);
+            
+            // 如果还有未被点名的学生，优先从未被点名的学生中抽取
+            if (uncalledStudents.length > 0) {
+                return uncalledStudents[Math.floor(Math.random() * uncalledStudents.length)];
+            }
+            
+            // 如果所有学生都被点过名了，就从所有学生中随机抽取
+            return students[Math.floor(Math.random() * students.length)];
+        }
+        
+        // 更新显示
+        function updateDisplay(student) {
+            nameDisplay.textContent = student.id; // 显示"01 杨者愉"
+            
+            // 更新学生列表高亮
+            document.querySelectorAll('.student-card').forEach(card => {
+                card.classList.remove('active');
+                if (card.dataset.id === student.id) {
+                    card.classList.add('active');
+                }
+            });
+            
+            currentStudent = student;
+        }
+        
+        // 开始点名
+        function startRolling() {
+            isRunning = true;
+            startBtn.textContent = '停止点名';
+            scoreControls.style.display = 'none';
+            
+            // 清除之前的定时器
+            if (timer) clearInterval(timer);
+            
+            // 计算速度（值越小越快）
+            const speedValue = 350 - parseInt(speedSlider.value);
+            
+            // 先移除之前的闪烁效果
+            nameDisplay.classList.remove('selected');
+            
+            // 立即显示一个随机名字
+            const randomStudent = getRandomStudent();
+            updateDisplay(randomStudent);
+            
+            // 设置定时器持续更新
+            timer = setInterval(() => {
+                const randomStudent = getRandomStudent();
+                updateDisplay(randomStudent);
+            }, speedValue);
+        }
+        
+        // 停止点名
+        function stopRolling() {
+            isRunning = false;
+            startBtn.textContent = '开始点名';
+            
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+            
+            // 添加选中效果 - 修复每次停止时都闪烁的问题
+            nameDisplay.classList.remove('selected');
+            // 强制浏览器重绘，确保动画重新开始
+            void nameDisplay.offsetWidth;
+            nameDisplay.classList.add('selected');
+            
+            // 显示分数控制按钮
+            scoreControls.style.display = 'flex';
+            
+            // 记录点名
+            if (currentStudent) {
+                currentStudent.called = true;
+                currentStudent.calledCount++;
+                todayCallCount++;
+                
+                // 更新统计
+                updateCalledCount();
+            }
+        }
+        
+        // 跳过当前学生
+        function skipStudent() {
+            if (!currentStudent) return;
+            
+            // 记录跳过
+            currentStudent.called = true;
+            currentStudent.calledCount++;
+            todayCallCount++;
+            
+            // 重置显示
+            nameDisplay.textContent = "准备开始";
+            nameDisplay.classList.remove('selected');
+            studentIdDisplay.textContent = "";
+            scoreControls.style.display = 'none';
+            
+            // 清除当前学生高亮
+            document.querySelectorAll('.student-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // 更新统计
+            updateCalledCount();
+            
+            currentStudent = null;
+        }
+        
+        // 切换开始/停止
+        function toggleRolling() {
+            if (isRunning) {
+                stopRolling();
+            } else {
+                startRolling();
+            }
+        }
+        
+        // 更新分数（针对点名选中的学生）
+        function updateScore(change) {
+            if (!currentStudent) return;
+            
+            // 更新分数
+            currentStudent.score += change;
+            
+            // 更新显示
+            updateDisplay(currentStudent);
+            
+            // 更新学生卡片
+            updateStudentCard(currentStudent);
+            
+            // 更新统计
+            updateClassAvgScore();
+            updateRanking();
+            
+            // 短暂显示反馈
+            nameDisplay.style.color = change > 0 ? '#81c784' : '#e57373';
+            setTimeout(() => {
+                // 恢复选中颜色
+                if (nameDisplay.classList.contains('selected')) {
+                    nameDisplay.style.color = '#ffd166';
+                }
+            }, 500);
+        }
+        
+        // 更新学生分数（通用函数，可用于快速加减分）
+        function updateStudentScore(student, change) {
+            // 更新分数
+            student.score += change;
+            
+            // 更新学生卡片
+            updateStudentCard(student);
+            
+            // 如果这是当前选中的学生，更新显示
+            if (currentStudent && currentStudent.id === student.id) {
+                updateDisplay(student);
+            }
+            
+            // 更新统计
+            updateClassAvgScore();
+            updateRanking();
+        }
+        
+        // 更新学生卡片
+        function updateStudentCard(student) {
+            const studentCard = document.querySelector(`.student-card[data-id="${student.id}"]`);
+            if (studentCard) {
+                // 格式化分数显示
+                let scoreDisplay = student.score;
+                if (student.score > 0) {
+                    scoreDisplay = `+${student.score}`;
+                } else if (student.score < 0) {
+                    scoreDisplay = `${student.score}`;
+                }
+                
+                const scoreSpan = studentCard.querySelector('.student-score');
+                if (scoreSpan) {
+                    scoreSpan.textContent = scoreDisplay;
+                }
+            }
+        }
+        
+        // 更新已点名次数
+        function updateCalledCount() {
+            calledCount.textContent = todayCallCount;
+        }
+        
+        // 更新班级平均分
+        function updateClassAvgScore() {
+            if (students.length > 0) {
+                const totalScore = students.reduce((sum, student) => sum + student.score, 0);
+                const avgScore = (totalScore / students.length).toFixed(1);
+                classAvgScore.textContent = avgScore;
+            }
+        }
+        
+        // 更新排名
+        function updateRanking() {
+            // 按分数排序，只显示非零分的学生
+            const nonZeroStudents = students.filter(student => student.score !== 0);
+            const sortedStudents = nonZeroStudents.sort((a, b) => b.score - a.score);
+            
+            rankList.innerHTML = '';
+            
+            if (sortedStudents.length === 0) {
+                rankList.innerHTML = '<div style="text-align: center; padding: 20px; color: #aaa;">暂无分数记录</div>';
+                return;
+            }
+            
+            sortedStudents.forEach((student, index) => {
+                const rankItem = document.createElement('div');
+                rankItem.className = 'rank-item';
+                
+                // 格式化分数显示
+                let scoreDisplay = student.score;
+                let scoreClass = '';
+                if (student.score > 0) {
+                    scoreDisplay = `+${student.score}`;
+                    scoreClass = 'score-positive';
+                } else if (student.score < 0) {
+                    scoreDisplay = student.score;
+                    scoreClass = 'score-negative';
+                }
+                
+                rankItem.innerHTML = `
+                    <div class="student-info-row">
+                        <div>
+                            <span class="rank-number">${index + 1}</span>
+                            <span>${student.number.toString().padStart(2, '0')} ${student.name}</span>
+                        </div>
+                        <span class="${scoreClass}">${scoreDisplay} 分</span>
+                    </div>
+                `;
+                rankList.appendChild(rankItem);
+            });
+        }
+        
+        // 搜索学生
+        function searchStudents() {
+            const searchTerm = searchBox.value.toLowerCase().trim();
+            
+            document.querySelectorAll('.student-card').forEach(card => {
+                const name = card.dataset.name.toLowerCase();
+                const number = card.dataset.number;
+                
+                if (searchTerm === '' || 
+                    name.includes(searchTerm) || 
+                    number.includes(searchTerm)) {
+                    card.style.display = 'flex';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // 导出数据为TXT格式
+        function exportDataAsTxt() {
+            // 按分数排序
+            const sortedStudents = [...students].sort((a, b) => b.score - a.score);
+            
+            // 构建TXT内容
+            let txtContent = `English Paradise - 21班课堂表现评分记录\n`;
+            txtContent += `==========================================\n`;
+            txtContent += `导出时间：${new Date().toLocaleString('zh-CN')}\n`;
+            txtContent += `总人数：${students.length}\n`;
+            txtContent += `今日点名次数：${todayCallCount}\n`;
+            txtContent += `班级平均分：${classAvgScore.textContent}\n\n`;
+            txtContent += `分数排名（非零分）：\n`;
+            txtContent += `================================\n\n`;
+            
+            let rank = 1;
+            sortedStudents.forEach(student => {
+                if (student.score !== 0) {
+                    // 格式化分数显示
+                    let scoreDisplay = student.score;
+                    if (student.score > 0) {
+                        scoreDisplay = `+${student.score}`;
+                    }
+                    
+                    txtContent += `${rank}. ${student.number.toString().padStart(2, '0')} ${student.name}：${scoreDisplay}分\n`;
+                    rank++;
+                }
+            });
+            
+            if (rank === 1) {
+                txtContent += `暂无分数记录\n`;
+            }
+            
+            // 添加所有学生列表
+            txtContent += `\n\n所有学生分数列表：\n`;
+            txtContent += `================================\n`;
+            students.forEach(student => {
+                let scoreDisplay = student.score;
+                if (student.score > 0) {
+                    scoreDisplay = `+${student.score}`;
+                }
+                txtContent += `${student.number.toString().padStart(2, '0')} ${student.name}：${scoreDisplay}分\n`;
+            });
+            
+            // 创建下载链接
+            const downloadLink = document.createElement('a');
+            const fileName = `EnglishParadise_21班_${new Date().toISOString().split('T')[0]}_${new Date().getHours()}${new Date().getMinutes()}.txt`;
+            downloadLink.download = fileName;
+            
+            // 创建Blob并设置URL
+            const blob = new Blob([txtContent], { type: 'text/plain;charset=utf-8' });
+            downloadLink.href = URL.createObjectURL(blob);
+            
+            // 触发下载
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+            
+            // 清理
+            setTimeout(() => URL.revokeObjectURL(downloadLink.href), 100);
+        }
+        
+        // 重置所有数据
+        function resetAllData() {
+            if (confirm('确定要重置所有数据吗？这将清空所有分数和点名记录！')) {
+                // 重置学生数据
+                students.forEach(student => {
+                    student.score = 0;
+                    student.called = false;
+                    student.calledCount = 0;
+                });
+                
+                // 重置统计
+                todayCallCount = 0;
+                
+                // 停止点名
+                if (isRunning) {
+                    stopRolling();
+                }
+                
+                // 重置显示
+                nameDisplay.textContent = "准备开始";
+                nameDisplay.classList.remove('selected');
+                nameDisplay.style.color = '#f0f8ff';
+                studentIdDisplay.textContent = "";
+                scoreControls.style.display = 'none';
+                currentStudent = null;
+                
+                // 更新UI
+                initStudents();
+                updateCalledCount();
+                updateClassAvgScore();
+                updateRanking();
+                
+                alert('数据已重置！');
+            }
+        }
+        
+        // 更新速度
+        function updateSpeed() {
+            // 如果正在运行，重新启动以应用新速度
+            if (isRunning) {
+                startRolling();
+            }
+        }
+        
+        // 事件监听
+        startBtn.addEventListener('click', toggleRolling);
+        speedSlider.addEventListener('input', updateSpeed);
+        addScoreBtn.addEventListener('click', () => updateScore(1));
+        subtractScoreBtn.addEventListener('click', () => updateScore(-1));
+        skipBtn.addEventListener('click', skipStudent);
+        searchBox.addEventListener('input', searchStudents);
+        exportBtn.addEventListener('click', exportDataAsTxt);
+        resetBtn.addEventListener('click', resetAllData);
+        
+        // 初始化
+        initStudents();
+    </script>
+</body>
+</html>
